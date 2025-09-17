@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Combate ao Coronavirus</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+    <div id="start-screen" class="overlay">
+        <h1 class="overlay-title">Combate ao Coronavirus</h1>
+        <p class="overlay-subtitle">WASD/setas: mover | Mouse: atirar | Espaço: spray</p>
+        <button id="startButton" class="btn">Começar Jogo</button>
+    </div>
+
+    <div id="game-over-screen" class="overlay hidden">
+        <h1 class="overlay-title">Fim de Jogo</h1>
+        <p id="finalScore" class="overlay-subtitle"></p>
+        <div id="gameOverRanking" class="ranking-display"></div>
+        <div class="button-group">
+            <button id="restartButton" class="btn">Jogar Novamente</button>
+            <button id="viewRankingButton" class="btn btn-secondary">Ver Ranking Completo</button>
+        </div>
+    </div>
+
+    <div class="ui-container">
+        <div class="game-info">Score: <span id="scoreDisplay">0</span></div>
+        <div class="game-info">Nível: <span id="levelDisplay">1</span></div>
+        <button id="showRankingButton" class="ranking-toggle-btn">🏆</button>
+    </div>
+    
+    <canvas id="gameCanvas"></canvas>
+
+    <div id="messageBox" class="message-box">
+        <p id="messageText"></p>
+        <button id="messageBoxOk" class="btn mt-4">OK</button>
+    </div>
+
+    <div id="rankingModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🏆 Ranking dos Melhores Jogadores</h2>
+                <button id="closeRankingModal" class="close-btn">&times;</button>
+            </div>
+            <div id="fullRankingDisplay" class="full-ranking"></div>
+        </div>
+    </div>
+
+    <script src="./src/game.js" defer></script>
+</body>
+</html>
